@@ -2,6 +2,7 @@ package com.thenathe.groundwork.structure;
 
 import com.thenathe.groundwork.config.GroundworkSettings;
 import com.thenathe.groundwork.config.StructureOverride;
+import com.thenathe.groundwork.config.StructureRoles;
 import com.thenathe.groundwork.config.StructureOverride.StructureRole;
 import com.thenathe.groundwork.entrance.Entrances;
 import com.thenathe.groundwork.mixin.JigsawStructureAccess;
@@ -111,7 +112,8 @@ public final class StructureProfiles {
             return 0;
         }
         StructureOverride override = settings.overrideFor(id, holder);
-        if (override != null && (Boolean.FALSE.equals(override.terrain()) || override.role() == StructureRole.SKIP)) {
+        if ((override != null && Boolean.FALSE.equals(override.terrain()))
+                || StructureRoles.given(settings, id, holder).role() == StructureRole.SKIP) {
             return 0;
         }
         return StructureShape.reach(settings.terrain(), override == null ? null : override.slopeRadius());
@@ -139,11 +141,16 @@ public final class StructureProfiles {
         String id = key == null ? structure.getClass().getSimpleName() : key.toString();
 
         StructureOverride override = settings.overrideFor(key, holder);
-        StructureRole forcedRole = override == null || override.role() == null ? StructureRole.AUTO : override.role();
+        StructureRoles.Given given = StructureRoles.given(settings, key, holder);
+        StructureRole forcedRole = given.role();
+        boolean roleFromTag = given.source() == StructureRoles.Source.TAG;
         boolean grounding = settings.grounding().enabled() && (override == null || !Boolean.FALSE.equals(override.grounding()));
 
-        if (settings.isExcluded(key, holder) || forcedRole == StructureRole.SKIP) {
+        if (settings.isExcluded(key, holder) || (forcedRole == StructureRole.SKIP && !roleFromTag)) {
             return StructureProfile.skipped(id, "excluded in the config", false);
+        }
+        if (forcedRole == StructureRole.SKIP) {
+            return StructureProfile.skipped(id, "in the tag #groundwork:role/skip", false);
         }
         boolean forced = forcedRole != StructureRole.AUTO || Entrances.isEntrance(structure);
         if (!forced && structure.step() != GenerationStep.Decoration.SURFACE_STRUCTURES) {
@@ -197,7 +204,7 @@ public final class StructureProfiles {
                 case SUBMERGED -> Role.SUBMERGED;
                 default -> Role.LAND;
             };
-            reason = "role set in the config";
+            reason = roleFromTag ? "role set by the tag #groundwork:role/" + forcedRole.name().toLowerCase() : "role set in the config";
         } else if (!allFixedAtStart) {
             // Igloos, shipwrecks and similar pick their height while being placed, so their final position is not
             // known yet. Foundations still check every gap for water when it is filled.

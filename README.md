@@ -99,6 +99,8 @@ The `entrances` section is not written into a config made by an older version; t
 
 `/groundwork info` (operators, or cheats in singleplayer) tells you what Groundwork decided about the structures where you stand, and why.
 
+Other mods and data packs can set a structure's role without your config, through five structure tags: `#groundwork:role/village`, `role/land`, `role/floating`, `role/submerged` and `role/skip` (files `data/groundwork/tags/worldgen/structure/role/<role>.json`). They mean the same as `role` in an override. A role in your overrides wins over a tag, and `"role": "auto"` there sends a tagged structure back to the automatic checks. A structure in several role tags takes the first of skip, submerged, floating, village, land.
+
 The grounding settings were renamed in 0.5.0. A config file with the earlier names (`pathMode`, `mixedPalettes`, `mixMinimumShare`, `clearUnsupportedPlants`, `gravitySupport`) still loads with every value kept.
 
 Data packs can extend `groundwork:structure/carried_terrain` (the world's own ground a structure template may carry), `groundwork:entrance/tunnel_terrain` (what an entrance's stair may be dug through) and the block tags under `groundwork:grounding/`: `surface_soil` and `under_soil` (the soil a structure brings that may be changed), `walkways` (path blocks), `kept` (never touched) and `local_ground` (natural blocks a structure may be dressed in). The tags of earlier versions (`groundwork:soil`, `replaceable`, `paths`, `protected` and `learnable`) are gone, so a pack that added blocks to them must add them to the new ones.

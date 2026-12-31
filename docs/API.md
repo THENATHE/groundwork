@@ -140,3 +140,25 @@ The y of the topmost solid block as Groundwork will shape it around those struct
 ## Listing them in game
 
 `/groundwork entrances` lists the surface parts within 256 blocks of where you stand (kind, structure, door and facing), and `/groundwork entrances <radius>` any other radius up to 4096. It needs operator permission.
+
+## Structure role tags
+
+A mod or data pack that knows what one of its structures is can tell Groundwork with a structure tag, with no code and without the user's config. There is one tag per role, and each means the same as `role` under `structures.overrides` in `config/groundwork.json`:
+
+| Tag | Role | What Groundwork does |
+| --- | --- | --- |
+| `#groundwork:role/village` | `village` | Laid out and shaped as a village: several separate buildings on shared ground |
+| `#groundwork:role/land` | `land` | Shaped as a building on land, whatever the water and height checks would say |
+| `#groundwork:role/floating` | `floating` | Built on the water: keeps its water and gets no ground |
+| `#groundwork:role/submerged` | `submerged` | Built under water: settled on the bed, everything else stays water |
+| `#groundwork:role/skip` | `skip` | Left completely alone |
+
+The files are `data/groundwork/tags/worldgen/structure/role/<role>.json`. Groundwork ships all five empty, so they always exist. Mark entries for structures that may not be installed as optional (`{"id": "othermod:dock", "required": false}`).
+
+Order of authority, strongest first:
+
+1. A `role` in the user's overrides. `"role": "auto"` there sends a tagged structure back to the automatic checks.
+2. A role tag. A structure in more than one takes the first of `skip`, `submerged`, `floating`, `village`, `land`.
+3. Groundwork's automatic checks: `#minecraft:village`, the settlement test, water and height.
+
+A structure the user excluded (`structures.exclude`) stays excluded whatever it is tagged. A village structure that only lacks the game's own tag is better added to `#minecraft:village`, which every other mod reads too. `/groundwork info` names the tag when a role came from one.

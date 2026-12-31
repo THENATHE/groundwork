@@ -5,6 +5,7 @@ import com.thenathe.groundwork.Groundwork;
 import com.thenathe.groundwork.PositionMix;
 import com.thenathe.groundwork.config.GroundworkSettings;
 import com.thenathe.groundwork.config.StructureOverride;
+import com.thenathe.groundwork.config.StructureRoles;
 import com.thenathe.groundwork.config.StructureOverride.StructureRole;
 import com.thenathe.groundwork.grounding.GroundBlend;
 import com.thenathe.groundwork.layout.VillageSeat.Fit;
@@ -267,7 +268,7 @@ public final class VillageLayout {
         if (override != null && Boolean.FALSE.equals(override.terrain())) {
             return false;
         }
-        StructureRole role = override == null || override.role() == null ? StructureRole.AUTO : override.role();
+        StructureRole role = StructureRoles.given(settings, id, holder).role();
         return role == StructureRole.VILLAGE || (role == StructureRole.AUTO && holder.is(StructureTags.VILLAGE));
     }
 

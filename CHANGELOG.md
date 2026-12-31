@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1+26.4 (2026-12-31)
+
+- **Structure role tags.** Other mods and data packs can set a structure's role with the structure tags `#groundwork:role/village`, `role/land`, `role/floating`, `role/submerged` and `role/skip`, which mean the same as `role` in an override. A role in the user's overrides wins over a tag (`auto` there sends a tagged structure back to the automatic checks), and a tag wins over the automatic checks. A structure in several role tags takes the first of skip, submerged, floating, village, land. The five tags ship empty. `/groundwork info` names the tag a role came from. Details: [docs/API.md](docs/API.md).
+
 ## 0.5.0+26.4 (2026-12-30)
 
 An ironing pass over 0.4.0, after the report that buildings still stood on top of each other, wall to wall or one block apart, and on platforms that were not blended in. Worlds and `config/groundwork.json` from 0.3.0 and 0.4.0 load unchanged, and only newly generated chunks change.
