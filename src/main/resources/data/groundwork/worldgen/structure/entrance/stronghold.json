@@ -1,0 +1,45 @@
+{
+  "type": "groundwork:entrance",
+  "biomes": [],
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
+  "pool": "groundwork:entrance/stronghold",
+  "shaft": {
+    "wall": [
+      "minecraft:stone_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:mossy_stone_bricks",
+      "minecraft:mossy_stone_bricks",
+      "minecraft:cracked_stone_bricks"
+    ],
+    "floor": [
+      "minecraft:stone_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:stone_bricks",
+      "minecraft:cobblestone",
+      "minecraft:mossy_stone_bricks"
+    ],
+    "stairs": {
+      "id": "minecraft:stone_brick_stairs",
+      "properties": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      }
+    },
+    "landing": "minecraft:stone_bricks",
+    "newel": "minecraft:chiseled_stone_bricks",
+    "light": {
+      "id": "minecraft:wall_torch",
+      "properties": {
+        "facing": "north"
+      }
+    }
+  }
+}

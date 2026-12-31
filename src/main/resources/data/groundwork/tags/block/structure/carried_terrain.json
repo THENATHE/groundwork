@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:substrate_overworld",
+    "#minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:suspicious_gravel",
+    "minecraft:clay",
+    "#minecraft:base_stone_overworld",
+    "minecraft:calcite",
+    "minecraft:sulfur",
+    "minecraft:cinnabar",
+    "minecraft:netherrack",
+    "#minecraft:nylium",
+    "minecraft:end_stone"
+  ]
+}

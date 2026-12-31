@@ -1,0 +1,10 @@
+{
+    "schemaVersion": 1,
+    "id": "groundwork_qa",
+    "version": "1",
+    "name": "Groundwork QA helper",
+    "description": "Development-only survey commands for Groundwork. Never release this.",
+    "environment": "*",
+    "entrypoints": { "main": ["com.thenathe.groundwork.qa.GroundworkQa", "com.thenathe.groundwork.qa.EntranceQa"] },
+    "depends": { "groundwork": "*", "fabric-api": "*" }
+}

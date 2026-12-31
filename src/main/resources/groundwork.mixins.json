@@ -1,0 +1,26 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.thenathe.groundwork.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "mixins": [
+        "BeardifierAccess",
+        "JigsawStructureAccess",
+        "MaterialRuleContextMixin",
+        "ChunkGeneratorMixin",
+        "ContextMapAccess",
+        "EntranceStartsMixin",
+        "NoiseBasedChunkGeneratorAccess",
+        "NoiseBasedChunkGeneratorMixin",
+        "NoiseChunkMixin",
+        "PoolElementStructurePieceAccess",
+        "ProtoChunkMixin",
+        "SinglePoolElementAccess",
+        "StructureMixin",
+        "StructureStartMixin",
+        "StructureTemplateAccess"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

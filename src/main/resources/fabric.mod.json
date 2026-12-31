@@ -1,0 +1,29 @@
+{
+    "schemaVersion": 1,
+    "id": "groundwork",
+    "version": "${version}",
+    "name": "Groundwork",
+    "description": "Structures sit naturally in the terrain. Groundwork reshapes the ground around new structures with natural slopes, fills air gaps under foundations, clears buried entrances and gives structure soil the ground of the place it stands in. Water-aware: boats, floating and sunken structures keep their water. Install it in singleplayer or on a server; players joining a server do not need it. Only newly generated chunks change. Feature ideas come from StructBlend by TheFlareStar, Structure Generation Improver (SGI: Foundations!) by Vivideru and StructureGrounding by Hardek; Groundwork is its own implementation and contains none of their code.",
+    "authors": ["THENATHE"],
+    "contributors": [
+        "Idea by TheFlareStar (StructBlend): blending the terrain around structures",
+        "Idea by Vivideru (Structure Generation Improver: Foundations!): filling foundations and sloping the ground",
+        "Idea by Hardek (StructureGrounding): giving structure ground the biome's blocks"
+    ],
+    "license": "MIT",
+    "icon": "assets/groundwork/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": ["com.thenathe.groundwork.Groundwork"]
+    },
+    "mixins": ["groundwork.mixins.json"],
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "fabric-api": ">=0.169.2",
+        "minecraft": ">=26.4 <26.5",
+        "java": ">=25"
+    },
+    "breaks": {
+        "structblend": "*"
+    }
+}

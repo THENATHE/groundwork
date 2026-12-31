@@ -1,0 +1,49 @@
+{
+  "type": "groundwork:entrance",
+  "biomes": [],
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
+  "pool": "groundwork:entrance/mineshaft",
+  "carries_on": true,
+  "shaft": {
+    "wall": [
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:mossy_cobblestone",
+      "minecraft:stone",
+      "minecraft:stone",
+      "minecraft:oak_planks"
+    ],
+    "floor": [
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "minecraft:andesite"
+    ],
+    "stairs": {
+      "id": "minecraft:oak_stairs",
+      "properties": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      }
+    },
+    "landing": "minecraft:oak_planks",
+    "newel": {
+      "id": "minecraft:oak_log",
+      "properties": {
+        "axis": "y"
+      }
+    },
+    "light": {
+      "id": "minecraft:wall_torch",
+      "properties": {
+        "facing": "north"
+      }
+    }
+  }
+}

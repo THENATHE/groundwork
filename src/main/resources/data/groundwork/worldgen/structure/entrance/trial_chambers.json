@@ -1,0 +1,43 @@
+{
+  "type": "groundwork:entrance",
+  "biomes": [],
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
+  "pool": "groundwork:entrance/trial_chambers",
+  "shaft": {
+    "wall": [
+      "minecraft:tuff_bricks",
+      "minecraft:tuff_bricks",
+      "minecraft:tuff_bricks",
+      "minecraft:tuff_bricks",
+      "minecraft:tuff_bricks",
+      "minecraft:chiseled_tuff_bricks",
+      "minecraft:polished_tuff",
+      "minecraft:polished_tuff"
+    ],
+    "floor": [
+      "minecraft:polished_tuff",
+      "minecraft:polished_tuff",
+      "minecraft:polished_tuff",
+      "minecraft:tuff_bricks"
+    ],
+    "stairs": {
+      "id": "minecraft:tuff_brick_stairs",
+      "properties": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      }
+    },
+    "landing": "minecraft:waxed_oxidized_cut_copper",
+    "newel": "minecraft:waxed_copper_block",
+    "light": {
+      "id": "minecraft:copper_wall_torch",
+      "properties": {
+        "facing": "north"
+      }
+    }
+  }
+}

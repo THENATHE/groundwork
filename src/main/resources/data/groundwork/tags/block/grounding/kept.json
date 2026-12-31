@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:suspicious_sand",
+    "minecraft:suspicious_gravel",
+    "minecraft:farmland",
+    "#minecraft:concrete_powders",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil"
+  ]
+}
